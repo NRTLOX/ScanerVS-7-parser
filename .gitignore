@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Data files
+*.csv
+*.xlsx
+*.pdf
+
+# Cache
+link_cache.json
+
+# Temp files
+*.log
+file.txt
+test.py
+
+# Results
+results.csv
