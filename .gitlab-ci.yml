@@ -4,5 +4,5 @@ smoke:
   stage: test
   image: alpine:3.20
   script:
-    - echo "run on $CI_RUNNER_DESCRIPTIONS:
+    - echo "run on $CI_RUNNER_DESCRIPTIONS"
     - hostname
