@@ -11,7 +11,9 @@ headers = {
     'Connection': 'keep-alive',
 }
 
-CACHE_FILE = 'link_cache.json'
+# Путь к кешу можно переопределить через окружение - в контейнере он
+# должен лежать на постоянном томе, а не в рабочей директории.
+CACHE_FILE = os.environ.get('LINK_CACHE_FILE', 'link_cache.json')
 
 def load_cache():
     if os.path.exists(CACHE_FILE):

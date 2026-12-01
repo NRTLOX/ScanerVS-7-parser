@@ -47,7 +47,7 @@ def find_se17_links(bdu_cve_list, vullist_file, ver):
         link = se17_links.get(bdu, '-')
         results.append(f"{bdu};{cve};{link}")
 
-    print(f"Найдено ссылок: {sum(1 for r in results if r.split(':')[-1] != '-')}")
+    print(f"Найдено ссылок: {sum(1 for r in results if r.split(';')[-1] != '-')}")
     return results
 
 # Для отдельного запуска
