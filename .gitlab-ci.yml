@@ -1,9 +1,31 @@
-stages: [test]
+  stages: [test, build]
 
-smoke:
-  stage: test
-  image: alpine:3.20
-  tags: [linux]
-  script:
-    - echo "run on $CI_RUNNER_DESCRIPTIONS"
-    - hostname
+  smoke:
+    stage: test
+    image: alpine:3.20
+    tags: [linux]
+    script:
+      - echo "run on $CI_RUNNER_DESCRIPTIONS"
+      - hostname
+      
+  build:
+    stage: build
+    image: docker:27.5.1-cli
+    services:
+      - name: docker:27.5.1-dind
+        alias: docker
+        command: ["--insecure-registry=registry.pentest"]
+    variables:
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_TLS_CERTDIR: "/certs"
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: "/certs/client"
+      DOCKER_BUILDKIT: "1"
+    tags: [linux]
+    script:
+      - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin
+  "$CI_REGISTRY"
+      - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+      - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    rules:
+      - if: '$CI_COMMIT_BRANCH == "gen2" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
